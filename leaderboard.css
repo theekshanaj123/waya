@@ -1,0 +1,515 @@
+/* Leaderboard Page Styles */
+
+/* Diagonal Stripes Background */
+.stripes-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    background:
+        repeating-linear-gradient(45deg,
+            #1a1a1a,
+            #1a1a1a 10px,
+            #141414 10px,
+            #141414 20px);
+    background-color: #0d0d0d;
+}
+
+.stripes-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.5) 100%);
+    pointer-events: none;
+}
+
+.leaderboard-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 30px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Navigation */
+.leaderboard-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    margin-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.brand-icon {
+    font-size: 1.8rem;
+}
+
+.brand-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.05em;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+}
+
+.nav-links a {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #f07020;
+}
+
+/* Header */
+.leaderboard-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.leaderboard-header .logo {
+    width: 80px;
+    height: 50px;
+    margin: 0 auto 20px;
+}
+
+.leaderboard-header .logo svg {
+    width: 100%;
+    height: 100%;
+}
+
+.header-titles {
+    position: relative;
+}
+
+.main-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: #ffffff;
+    letter-spacing: 0.05em;
+    line-height: 1.1;
+    margin-bottom: 10px;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.main-title .highlight {
+    background: linear-gradient(180deg, #ffcc00 0%, #f07020 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 900;
+}
+
+.sub-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    color: #1976a0;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+}
+
+/* Leaderboard */
+.leaderboard {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Top 3 Cards */
+.top-three {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.leader-card {
+    background: var(--team-color);
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+}
+
+.leader-card .card-content {
+    display: grid;
+    grid-template-columns: 60px 80px 1fr auto;
+    align-items: center;
+    padding: 20px 30px;
+    gap: 25px;
+}
+
+.rank-badge {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: rgba(255, 255, 255, 0.9);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.team-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.team-logo svg {
+    width: 100%;
+    height: 100%;
+}
+
+.team-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.team-name-small {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.1em;
+}
+
+.team-name-large {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #ffffff;
+    letter-spacing: 0.05em;
+}
+
+.points-display {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+}
+
+.points-number {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 3rem;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1;
+}
+
+.points-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.1em;
+}
+
+/* Rankings List (4-12) */
+.rankings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.rank-row {
+    background: var(--team-color);
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: 50px 55px 1fr auto;
+    align-items: center;
+    padding: 15px 25px;
+    gap: 20px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.rank-row:hover {
+    transform: translateX(5px);
+    box-shadow: -5px 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.rank-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.team-badge {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #000;
+    background: #ffffff;
+}
+
+.team-badge.red {
+    background: #ffcc00;
+}
+
+.team-badge.blue {
+    background: #ffffff;
+    color: #005aff;
+}
+
+.team-badge.orange {
+    background: #ffffff;
+}
+
+.team-badge.teal {
+    background: #ffffff;
+    color: #00d2be;
+}
+
+.team-badge.lightblue {
+    background: #ffffff;
+    color: #0090ff;
+}
+
+.team-badge.pink {
+    background: #ffffff;
+    color: #e91e63;
+}
+
+.team-badge.green {
+    background: #ffffff;
+    color: #006f62;
+}
+
+.team-badge-logo {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.team-badge-logo svg {
+    width: 100%;
+    height: 100%;
+}
+
+.team-name {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    color: #ffffff;
+    letter-spacing: 0.05em;
+}
+
+.team-name strong {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+}
+
+.team-points {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+/* Footer */
+.leaderboard-footer {
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.back-link {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    color: #f07020;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #ffcc00;
+}
+
+.update-info {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .leaderboard-nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 0.75rem;
+    }
+
+    .main-title {
+        font-size: 1.8rem;
+    }
+
+    .leader-card .card-content {
+        grid-template-columns: 35px 45px 1fr auto;
+        padding: 12px 15px;
+        gap: 10px;
+    }
+
+    .rank-badge {
+        font-size: 1.5rem;
+    }
+
+    .team-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .team-name-large {
+        font-size: 1.1rem;
+    }
+
+    .points-number {
+        font-size: 1.8rem;
+    }
+
+    .rank-row {
+        grid-template-columns: 30px 35px 1fr auto;
+        padding: 10px 12px;
+        gap: 8px;
+    }
+
+    .rank-num {
+        font-size: 1rem;
+    }
+
+    .team-badge {
+        width: 30px;
+        height: 30px;
+        font-size: 0.6rem;
+    }
+
+    .team-badge-logo {
+        width: 35px;
+        height: 35px;
+    }
+
+    .team-name {
+        font-size: 0.8rem;
+    }
+
+    .team-points {
+        font-size: 0.7rem;
+    }
+
+    .leaderboard-footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+/* Animation */
+.leader-card,
+.rank-row {
+    animation: slideInLeft 0.5s ease forwards;
+    opacity: 0;
+}
+
+.rank-1 {
+    animation-delay: 0.1s;
+}
+
+.rank-2 {
+    animation-delay: 0.2s;
+}
+
+.rank-3 {
+    animation-delay: 0.3s;
+}
+
+.rank-row:nth-child(1) {
+    animation-delay: 0.4s;
+}
+
+.rank-row:nth-child(2) {
+    animation-delay: 0.45s;
+}
+
+.rank-row:nth-child(3) {
+    animation-delay: 0.5s;
+}
+
+.rank-row:nth-child(4) {
+    animation-delay: 0.55s;
+}
+
+.rank-row:nth-child(5) {
+    animation-delay: 0.6s;
+}
+
+.rank-row:nth-child(6) {
+    animation-delay: 0.65s;
+}
+
+.rank-row:nth-child(7) {
+    animation-delay: 0.7s;
+}
+
+.rank-row:nth-child(8) {
+    animation-delay: 0.75s;
+}
+
+.rank-row:nth-child(9) {
+    animation-delay: 0.8s;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
